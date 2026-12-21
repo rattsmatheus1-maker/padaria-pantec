@@ -1,0 +1,71 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padaria Pantec · Demonstração</title>
+<meta name="claude:search" content="Demonstração de app para a Padaria Pantec, em Juazeiro do Norte. Cardápio, carrinho, pedido pelo WhatsApp, horários e painel de edição, em bege, marrom e dourado com ilustrações animadas.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}:root{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;background:#fbf6ec;color:#3d2a1a;font:16px Nunito,sans-serif;padding-bottom:90px}h1,h2,h3{font-family:'Playfair Display',serif;margin:.4em 0}
+main,footer,nav{max-width:1000px;margin:auto;padding:14px}nav{display:flex;gap:8px;overflow-x:auto;align-items:center}
+button,.b{border:0;border-radius:99px;padding:11px 18px;font:700 15px Nunito,sans-serif;background:#8a5a2b;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+.g{background:#e9bd5b;color:#3d2a1a}.z{background:#0b7a3e}
+input,textarea,select{width:100%;padding:10px;border:1px solid #c9ad85;border-radius:12px;font:inherit;margin:3px 0 8px;background:#fff;color:#3d2a1a}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#f3e2c2,#fffaf0);border-radius:28px;padding:22px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border-radius:20px;padding:14px;box-shadow:0 8px 24px #6b42201f;display:flex;flex-direction:column}
+.card p{flex:1;margin:4px 0}.pic{height:130px;width:100%;object-fit:cover;border-radius:14px;background:#f6ead3}
+.card:hover svg{animation:wig .6s}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.f{animation:fl 4s ease-in-out infinite}.s{animation:st 2.4s ease-out infinite}.o{animation:out 5s ease-in-out infinite}
+.wheat{position:absolute;opacity:.3;width:34px;animation:sway 5s ease-in-out infinite;transform-origin:bottom}
+@keyframes fl{50%{transform:translateY(-12px)}}@keyframes st{0%{opacity:0;transform:translateY(8px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes out{0%,15%{transform:translateY(0) scale(.7)}50%,85%{transform:translateY(34px) scale(1)}}
+@keyframes sway{50%{transform:rotate(12deg)}}@keyframes wig{30%{transform:rotate(-7deg)}65%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+details{background:#fff;border-radius:14px;padding:10px;margin:8px 0}
+.bar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:460px;margin:auto}
+</style></head><body><nav id="nav"></nav><main id="app"></main><footer id="foot"></footer><div id="bar"></div>
+<script>
+const svg=(b,v='0 0 100 80')=>`<svg viewBox="${v}" width="100%" height="100%" aria-hidden="true">${b}</svg>`;
+const pao='<ellipse cx="50" cy="48" rx="38" ry="22" fill="#d99a45"/><path d="M30 38l10 17M46 33l10 20M62 35l9 17" stroke="#f7dca0" stroke-width="5" stroke-linecap="round"/>';
+const cro='<path d="M10 58Q20 22 50 24T90 58Q72 48 64 56Q50 62 36 56Q28 48 10 58Z" fill="#c9822f"/><path d="M36 29l2 27M64 29l-2 27" stroke="#f0c374" stroke-width="3"/>';
+const cup='<g stroke="#a98b6a" stroke-width="3" fill="none"><path class="s" d="M40 26q-8-8 0-18"/><path class="s" style="animation-delay:1s" d="M56 26q8-8 0-18"/></g><path d="M25 32h48v18q0 20-24 20T25 50Z" fill="#8a5a2b"/><path d="M73 38q18 2 0 20" stroke="#8a5a2b" stroke-width="6" fill="none"/>';
+const bolo='<rect x="18" y="36" width="64" height="34" rx="8" fill="#b96f43"/><path d="M18 46q8 12 16 0t16 0t16 0t16 0v-6q0-8-8-8H26q-8 0-8 8Z" fill="#fff1d6"/><circle cx="50" cy="25" r="7" fill="#c23b3b"/>';
+const ART={'Pães':pao,'Café da manhã':cup,'Confeitaria e doces':bolo,'Lanches':cro};
+const base={c:{zap:'5588981879096',end:'Rua Professora Ivany Feitosa de Oliveira, 608 – Tiradentes, Juazeiro do Norte – CE, CEP 63031-140',hora:'Segunda: 05:00–11:00 e 13:00–19:00\nTerça: 05:00–11:00 e 13:00–19:00\nQuarta: 05:00–11:00 e 13:00–19:00\nQuinta: 05:00–11:00 e 13:00–19:00\nSexta: 05:00–11:00 e 13:00–19:00\nSábado: 05:00–11:00 e 13:00–19:00\nDomingo: 07:00–11:00',insta:'',mapa:'https://www.google.com/maps/dir/?api=1&destination=Padaria+Pantec%2C+R.+Profa.+Ivany+Feitosa+de+Oliveira%2C+608+-+Tiradentes%2C+Juazeiro+do+Norte+-+CE%2C+63031-140'},cats:Object.keys(ART),p:[]};
+[['Pães','Pão francês,Pão de queijo,Pão integral,Baguete,Pão doce,Pão caseiro',[1,2.5,12,7,2,10]],['Café da manhã','Café,Chocolate quente,Leite,Sanduíches,Misto quente',[3,7,3,12,9]],['Confeitaria e doces','Croissant,Donuts,Bolos,Doces variados',[8,6,30,4]],['Lanches','Salgados,Sanduíches,Outros lanches',[6,12,10]]].forEach(([c,n,v])=>n.split(',').forEach((n,i)=>base.p.push({id:c[0]+c[1]+i,c,n,d:'Produto de exemplo para demonstração.',v:v[i],img:''})));
+let D=base;try{D=JSON.parse(localStorage.pantec)||base}catch(e){}
+let view='inicio',cat='Pães',cart={},F={nome:'',obs:'',modo:'A combinar'};
+const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const save=()=>{try{localStorage.pantec=JSON.stringify(D)}catch(e){alertBox('Sem espaço para salvar. Use fotos menores.')}};
+function alertBox(t){const d=document.createElement('div');d.setAttribute('role','status');d.textContent=t;d.style.cssText='position:fixed;bottom:80px;left:14px;right:14px;max-width:360px;margin:auto;background:#3d2a1a;color:#fff;padding:12px;border-radius:99px;text-align:center';document.body.append(d);setTimeout(()=>d.remove(),2500)}
+const items=()=>D.p.filter(p=>cart[p.id]),total=()=>items().reduce((s,p)=>s+p.v*cart[p.id],0),count=()=>items().reduce((s,p)=>s+cart[p.id],0);
+const msg=()=>['*Pedido (demonstração) – Padaria Pantec*\n_Preços ilustrativos, a confirmar_',...items().map(p=>`${cart[p.id]}x ${p.n} – ${R(p.v*cart[p.id])}`),`*Total: ${R(total())}*`,`Nome: ${F.nome}`,`Retirada ou entrega: ${F.modo}`,`Observações: ${F.obs||'—'}`].join('\n');
+const link=t=>`https://wa.me/${D.c.zap}?text=${encodeURIComponent(t)}`;
+const card=p=>`<article class="card">${p.img?`<img class="pic" loading="lazy" src="${h(p.img)}" alt="${h(p.n)}">`:`<div class="pic">${svg(p.n==='Croissant'?cro:p.c==='Pães'?pao:ART[p.c]||cro)}</div>`}<h3>${h(p.n)}</h3><p>${h(p.d)}</p><div class="row"><b>${R(p.v)}</b><button onclick="qty('${p.id}',1);alertBox('Adicionado ao pedido')">Adicionar ao pedido</button></div></article>`;
+function qty(id,n){cart[id]=Math.max(0,(cart[id]||0)+n);draw()}
+function go(v,c){view=v;if(c)cat=c;draw();scrollTo(0,0)}
+function zapBtn(){const el=$('send');if(!el)return;const ok=items().length&&F.nome.trim();el.innerHTML=ok?`<a class="b z" target="_blank" rel="noopener" href="${h(link(msg()))}">Enviar pedido pelo WhatsApp</a>`:'<p>Adicione produtos e informe seu nome para enviar.</p>'}
+function set(o,k,v){o[k]=v;save()}
+function photo(i,file){if(!file)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,500/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.p[i].img=c.toDataURL('image/jpeg',.7);save();draw()};im.src=URL.createObjectURL(file)}
+function addP(){D.p.unshift({id:'n'+Date.now(),c:D.cats[0],n:'Novo produto',d:'',v:0,img:''});save();draw()}
+function delP(i){delete cart[D.p[i].id];D.p.splice(i,1);save();draw()}
+function renameCat(i,n){n=n.trim();if(!n||D.cats.includes(n))return draw();D.p.forEach(p=>{if(p.c===D.cats[i])p.c=n});if(ART[D.cats[i]])ART[n]=ART[D.cats[i]];D.cats[i]=n;save();draw()}
+const field=(l,val,on,type='text')=>`<label>${l}<input type="${type}" value="${h(val)}" onchange="${on}"></label>`;
+function draw(){
+$('nav').innerHTML=[['inicio','Início'],['menu','Cardápio'],['pedido',`Pedido (${count()})`],['painel','Painel']].map(([v,l])=>`<button class="${view===v?'':'g'}" onclick="go('${v}')">${l}</button>`).join('');
+if(!D.cats.includes(cat))cat=D.cats[0];
+let o='';
+if(view==='inicio')o=`<section class="hero">${[[4,8],[47,70],[90,12],[84,72]].map(([x,y],i)=>`<div class="wheat" style="left:${x}%;top:${y}%;animation-delay:${i}s">${svg('<path d="M15 100V20" stroke="#a9781f" stroke-width="3"/>'+[20,35,50,65].map(y=>`<ellipse cx="7" cy="${y}" rx="5" ry="10" fill="#c99b36" transform="rotate(-35 7 ${y})"/><ellipse cx="23" cy="${y}" rx="5" ry="10" fill="#c99b36" transform="rotate(35 23 ${y})"/>`).join(''),'0 0 30 100')}</div>`).join('')}
+<div style="position:relative"><small><b>DEMONSTRAÇÃO · não oficial · preços ilustrativos</b></small><h2>Padaria Pantec</h2><h1>Seu dia começa com o sabor de um pão fresquinho!</h1><p>Tradição, qualidade e sabor para deixar seu café da manhã ainda melhor.</p><div class="row" style="justify-content:flex-start"><button onclick="go('menu')">Ver cardápio</button><a class="b z" target="_blank" rel="noopener" href="${h(link('Olá! Quero fazer um pedido.'))}">Pedir pelo WhatsApp</a></div><p>📍 Tiradentes, Juazeiro do Norte · Avaliação informada: 4,5/5<br>Seg. a sáb. 05–11h e 13–19h · Dom. 07–11h</p></div>
+<div class="f">${svg(`<g transform="translate(20 55) rotate(-25 50 50)">${pao}</g><g transform="translate(95 40)">${cro}</g><g transform="translate(150 70) rotate(20 50 50)">${pao}</g><path d="M35 125h190l-24 65H59Z" fill="#a66a2e"/><path d="M45 145h170M54 167h152M80 126l8 62M130 126v62M180 126l-8 62" stroke="#d9a562" stroke-width="5"/><g transform="translate(195 115)">${cup}</g>`,'0 0 300 195')}</div></section>
+<h2>Saindo do forno</h2><div class="card" style="max-width:320px">${svg(`<path d="M5 100V45Q50-10 95 45v55Z" fill="#9b4f32"/><path d="M20 80V50q30-30 60 0v30Z" fill="#3d1f12"/><ellipse cx="50" cy="72" rx="26" ry="7" fill="#f59a23"/><g class="o" style="transform-origin:50px 55px"><g transform="translate(20 20) scale(.6)">${pao}</g></g>`,'0 0 100 105')}</div>
+<h2>Horários</h2><div class="card" style="white-space:pre-line">${h(D.c.hora)}</div><a class="b" style="margin-top:12px" target="_blank" rel="noopener" href="${h(D.c.mapa)}">Como chegar</a><h2>Categorias</h2><div class="grid">${D.cats.map((c,i)=>`<button class="card g" style="align-items:center" onclick="go('menu',D.cats[${i}])"><span class="f" style="width:100px;height:80px;animation-delay:${i}s">${svg(ART[c]||cro)}</span>${h(c)}</button>`).join('')}</div>`;
+if(view==='menu')o=`<h1>Nosso cardápio</h1><p>Produtos e preços fictícios, para demonstração.</p><div class="row" style="justify-content:flex-start">${D.cats.map((c,i)=>`<button class="${c===cat?'':'g'}" onclick="go('menu',D.cats[${i}])">${h(c)}</button>`).join('')}</div><br><div class="grid">${D.p.filter(p=>p.c===cat).map(card).join('')||'Sem produtos nesta categoria.'}</div>`;
+if(view==='pedido')o=`<h1>Resumo do pedido</h1><div class="card">${items().map(p=>`<div class="row"><span>${h(p.n)} · <b>${R(p.v*cart[p.id])}</b></span><span><button class="g" aria-label="Diminuir" onclick="qty('${p.id}',-1)">−</button> ${cart[p.id]} <button class="g" aria-label="Aumentar" onclick="qty('${p.id}',1)">+</button> <button onclick="qty('${p.id}',-999)">Remover</button></span></div><hr>`).join('')||'<p>Seu carrinho está vazio.</p>'}<h2>Total: ${R(total())}</h2><label>Seu nome<input value="${h(F.nome)}" oninput="F.nome=this.value;zapBtn()"></label><label>Retirada ou entrega<select onchange="F.modo=this.value;zapBtn()">${['A combinar','Retirada','Entrega (confirmar disponibilidade)'].map(m=>`<option ${m===F.modo?'selected':''}>${m}</option>`).join('')}</select></label><label>Observações<textarea oninput="F.obs=this.value;zapBtn()">${h(F.obs)}</textarea></label><div id="send"></div></div>`;
+if(view==='painel')o=`<h1>Painel de demonstração</h1><p><b>Sem login e sem segurança real.</b> As alterações ficam salvas somente neste navegador.</p><h2>Loja</h2>${[['zap','WhatsApp (55 + DDD + número)'],['end','Endereço'],['insta','Instagram (usuário)'],['mapa','Link do Google Maps']].map(([k,l])=>field(l,D.c[k],`set(D.c,'${k}',this.value${k==='zap'?".replace(/\\D/g,'')":''});draw()`)).join('')}<label>Horários<textarea rows="7" onchange="set(D.c,'hora',this.value);draw()">${h(D.c.hora)}</textarea></label><h2>Categorias</h2>${D.cats.map((c,i)=>field('Nome',c,`renameCat(${i},this.value)`)).join('')}<button class="g" onclick="D.cats.push('Nova categoria '+D.cats.length);save();draw()">Adicionar categoria</button><h2>Produtos</h2><button onclick="addP()">Adicionar produto</button>${D.p.map((p,i)=>`<details><summary>${h(p.n)} · ${R(p.v)}</summary>${field('Nome',p.n,`set(D.p[${i}],'n',this.value)`)}${field('Descrição',p.d,`set(D.p[${i}],'d',this.value)`)}${field('Preço',p.v,`set(D.p[${i}],'v',+this.value)`,'number')}<label>Categoria<select onchange="set(D.p[${i}],'c',D.cats[this.value])">${D.cats.map((c,j)=>`<option value="${j}" ${c===p.c?'selected':''}>${h(c)}</option>`).join('')}</select></label><label>Foto<input type="file" accept="image/*" onchange="photo(${i},this.files[0])"></label><button onclick="delP(${i})">Remover produto</button></details>`).join('')}`;
+$('app').innerHTML=o;zapBtn();
+const c=D.c;$('foot').innerHTML=`<hr><h3>Padaria Pantec</h3><p>${h(c.end)}<br><span style="white-space:pre-line">${h(c.hora)}</span><br>WhatsApp: ${h(c.zap||'a preencher')}<br>Instagram: ${c.insta?`<a href="https://instagram.com/${encodeURIComponent(c.insta.replace('@',''))}" target="_blank" rel="noopener">${h(c.insta)}</a>`:'a preencher'}<br>${/^https:\/\//.test(c.mapa)?`<a href="${h(c.mapa)}" target="_blank" rel="noopener">Como chegar</a>`:'Localização a preencher'}</p><small>Demonstração comercial. Não é oficial nem autorizada pela Padaria Pantec.</small>`;
+$('bar').innerHTML=count()&&view!=='pedido'&&view!=='painel'?`<button class="bar z" onclick="go('pedido')">Ver pedido (${count()}) · ${R(total())}</button>`:'';
+}
+draw();
+</script></body></html>
